@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { useCart } from "@/components/cart/cart-context";
 
 const nav = [
   { href: "/products", label: "Shop" },
@@ -13,6 +14,7 @@ const nav = [
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
+  const { openCart, itemCount } = useCart();
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -72,10 +74,16 @@ export function Header() {
         <div className="ml-auto flex items-center gap-1 sm:ml-0">
           <button
             type="button"
+            onClick={openCart}
             className="relative rounded-full p-2 text-ink hover:bg-mist"
-            aria-label="Open cart"
+            aria-label={`Open cart, ${itemCount} items`}
           >
             <CartIcon />
+            {itemCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-fg">
+                {itemCount}
+              </span>
+            )}
           </button>
           <button
             type="button"
