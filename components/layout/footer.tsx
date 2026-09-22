@@ -17,7 +17,7 @@ export function Footer() {
             href="/"
             className="font-display text-2xl tracking-[-0.03em] text-accent-soft"
           >
-            Online Store
+            Creator Store
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-surface/55">
             High-quality creator gear for Nepal—tripods, lights, and stands
@@ -33,7 +33,7 @@ export function Footer() {
               WhatsApp
             </a>
             <a
-              href="mailto:hello@onlinestore.np"
+              href="mailto:creatorstore@gmail.com"
               className="transition hover:text-accent-soft"
             >
               Email
@@ -67,10 +67,10 @@ export function Footer() {
             <li>Kathmandu, Nepal</li>
             <li>
               <a
-                href="mailto:hello@onlinestore.np"
+                href="mailto:creatorstore@gmail.com"
                 className="transition hover:text-accent-soft"
               >
-                hello@onlinestore.np
+                creatorstore@gmail.com
               </a>
             </li>
             <li>
@@ -87,7 +87,7 @@ export function Footer() {
 
       <div className="border-t border-surface/8">
         <p className="mx-auto max-w-6xl px-4 py-5 text-center text-xs text-surface/35 sm:px-6 sm:text-left">
-          © {new Date().getFullYear()} Online Store. All rights reserved.
+          © {new Date().getFullYear()} Creator Store. All rights reserved.
         </p>
       </div>
     </footer>

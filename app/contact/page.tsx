@@ -16,10 +16,10 @@ export default function ContactPage() {
         <li>
           <span className="block text-sm text-ink-muted">Email</span>
           <a
-            href="mailto:hello@onlinestore.np"
+            href="mailto:creatorstore@gmail.com"
             className="font-medium hover:text-accent"
           >
-            hello@onlinestore.np
+            creatorstore@gmail.com
           </a>
         </li>
         <li>

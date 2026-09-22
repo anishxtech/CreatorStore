@@ -11,7 +11,7 @@ export default function AboutPage() {
       <h1 className="font-display text-3xl text-ink sm:text-4xl">About Us</h1>
       <div className="mt-6 space-y-4 text-ink-muted leading-relaxed">
         <p>
-          Online Store is a Nepal-based shop for creator gear—tripods, lights,
+          Creator Store is a Nepal-based shop for creator gear—tripods, lights,
           stands, and accessories that help you shoot cleaner content without
           the fuss.
         </p>

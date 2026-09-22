@@ -51,7 +51,7 @@ export default function TrackClient() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="e.g. OS-XXXX"
+          placeholder="e.g. CS-XXXX"
           className="flex-1 rounded-full border border-line bg-surface px-4 py-2.5 text-sm outline-none focus:border-accent"
         />
         <button

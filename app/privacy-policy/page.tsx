@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
       </h1>
       <div className="mt-6 space-y-4 text-ink-muted leading-relaxed">
         <p>
-          Online Store respects your privacy. In this frontend demo, cart and
+          Creator Store respects your privacy. In this frontend demo, cart and
           order details are stored only in your browser via localStorage—they
           are not sent to a server.
         </p>

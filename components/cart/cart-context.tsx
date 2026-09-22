@@ -11,8 +11,8 @@ import {
 } from "react";
 import type { CartItem, PlacedOrder } from "@/lib/types";
 
-const CART_KEY = "online-store-cart";
-const ORDERS_KEY = "online-store-orders";
+const CART_KEY = "creator-store-cart";
+const ORDERS_KEY = "creator-store-orders";
 
 type CartContextValue = {
   items: CartItem[];
@@ -108,7 +108,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     (order: Omit<PlacedOrder, "id" | "createdAt" | "status">) => {
       const placed: PlacedOrder = {
         ...order,
-        id: `OS-${Date.now().toString(36).toUpperCase()}`,
+        id: `CS-${Date.now().toString(36).toUpperCase()}`,
         createdAt: new Date().toISOString(),
         status: "placed",
       };

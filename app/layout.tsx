@@ -19,8 +19,8 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Online Store",
-    template: "%s · Online Store",
+    default: "Creator Store",
+    template: "%s · Creator Store",
   },
   description:
     "Premium creator gear—tripods, lights, and stands for content creators in Nepal.",

@@ -32,7 +32,7 @@ export function Header() {
           href="/"
           className="shrink-0 font-display text-[1.35rem] tracking-[-0.03em] text-ink sm:text-[1.55rem]"
         >
-          Online Store
+          Creator Store
         </Link>
 
         <nav className="ml-1 hidden items-center gap-1 md:flex">

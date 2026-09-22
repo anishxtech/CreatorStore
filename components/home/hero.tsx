@@ -14,7 +14,7 @@ export function Hero() {
         {/* Copy */}
         <div className="max-w-xl">
           <p className="animate-fade-up font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.95] tracking-[-0.03em] text-accent-soft">
-            Online Store
+            Creator Store
           </p>
           <h1 className="animate-fade-up-delay mt-4 font-display text-[clamp(1.75rem,3.8vw,2.85rem)] leading-[1.1] tracking-[-0.02em] text-surface">
             Elevate your content craft
