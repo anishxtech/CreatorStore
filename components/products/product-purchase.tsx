@@ -1,14 +1,16 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useCart } from "@/components/cart/cart-context";
 import { discountPercent, formatRs } from "@/lib/format";
 import type { Product } from "@/lib/types";
+import { pricesMatch, swatchColor } from "@/lib/variants";
 
 export function ProductPurchase({ product }: { product: Product }) {
   const { addItem } = useCart();
   const [variantId, setVariantId] = useState(product.variants[0].id);
+  const samePrice = pricesMatch(product.variants);
 
   const variant = useMemo(
     () => product.variants.find((v) => v.id === variantId) ?? product.variants[0],
@@ -50,39 +52,66 @@ export function ProductPurchase({ product }: { product: Product }) {
 
       {product.variants.length > 1 && (
         <div className="mt-8">
-          <h3 className="text-sm font-semibold text-ink">Select Variant</h3>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {product.variants.map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => setVariantId(v.id)}
-                className={`flex items-center gap-3 rounded-xl border px-3 py-2 text-left transition ${
-                  v.id === variant.id
-                    ? "border-accent bg-mist/80"
-                    : "border-line bg-surface hover:border-accent/40"
-                }`}
-              >
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-mist">
-                  <Image
-                    src={v.image}
-                    alt={v.name}
-                    fill
-                    className="object-cover"
-                    sizes="48px"
+          <h3 className="text-sm font-semibold text-ink">
+            {samePrice ? "Color" : "Select Variant"}
+          </h3>
+          {samePrice ? (
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+              {product.variants.map((v) => {
+                const active = v.id === variant.id;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    title={v.name}
+                    aria-label={v.name}
+                    aria-pressed={active}
+                    onClick={() => setVariantId(v.id)}
+                    className={`h-9 w-9 rounded-full border-2 transition ${
+                      active
+                        ? "border-accent ring-2 ring-accent/25"
+                        : "border-line hover:border-ink-muted"
+                    }`}
+                    style={{ backgroundColor: swatchColor(v.name) }}
                   />
-                </span>
-                <span>
-                  <span className="block text-sm font-medium text-ink">
-                    {v.name}
+                );
+              })}
+              <span className="ml-1 text-sm text-ink-muted">{variant.name}</span>
+            </div>
+          ) : (
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {product.variants.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => setVariantId(v.id)}
+                  className={`flex items-center gap-3 rounded-xl border px-3 py-2 text-left transition ${
+                    v.id === variant.id
+                      ? "border-accent bg-mist/80"
+                      : "border-line bg-surface hover:border-accent/40"
+                  }`}
+                >
+                  <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-mist">
+                    <Image
+                      src={v.image}
+                      alt={v.name}
+                      fill
+                      className="object-cover"
+                      sizes="48px"
+                    />
                   </span>
-                  <span className="text-sm text-ink-muted">
-                    {formatRs(v.price)}
+                  <span>
+                    <span className="block text-sm font-medium text-ink">
+                      {v.name}
+                    </span>
+                    <span className="text-sm text-ink-muted">
+                      {formatRs(v.price)}
+                    </span>
                   </span>
-                </span>
-              </button>
-            ))}
-          </div>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
