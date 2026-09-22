@@ -57,7 +57,7 @@ export function Header() {
 
         <form
           onSubmit={onSearch}
-          className="ml-auto hidden min-w-0 max-w-[240px] flex-1 items-center gap-2 rounded-xl border border-line bg-mist/70 px-3 py-2 sm:flex"
+          className="ml-auto hidden min-w-0 max-w-[200px] flex-1 items-center gap-2 rounded-xl border border-line bg-mist/70 px-3 py-2 sm:flex lg:max-w-[240px]"
         >
           <SearchIcon />
           <input

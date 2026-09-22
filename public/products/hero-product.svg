@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#d8f0e4" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#1a4a3c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#06100d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c5ead8"/>
+      <stop offset="100%" stop-color="#3d8f72"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3c4"/>
+      <stop offset="40%" stop-color="#7ecfb4"/>
+      <stop offset="100%" stop-color="#2a6b58" stop-opacity="0.15"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="900" fill="#0a1c17"/>
+  <circle cx="450" cy="380" r="340" fill="url(#glow)"/>
+  <!-- light -->
+  <circle cx="250" cy="320" r="150" fill="url(#lamp)" opacity="0.95"/>
+  <circle cx="250" cy="320" r="78" fill="#f7ecd0" opacity="0.9"/>
+  <rect x="232" y="460" width="36" height="70" rx="8" fill="#9bb5aa"/>
+  <!-- tripod -->
+  <g transform="translate(420 60)">
+    <path d="M160 40 L160 450" stroke="url(#leg)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M160 200 L20 700" stroke="url(#leg)" stroke-width="24" stroke-linecap="round"/>
+    <path d="M160 200 L300 700" stroke="url(#leg)" stroke-width="24" stroke-linecap="round"/>
+    <circle cx="160" cy="110" r="64" fill="#e9f7f0"/>
+    <circle cx="160" cy="110" r="38" fill="#0b6e5a"/>
+    <circle cx="160" cy="110" r="14" fill="#e9f7f0"/>
+  </g>
+</svg>

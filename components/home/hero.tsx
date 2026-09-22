@@ -4,41 +4,53 @@ import Link from "next/link";
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-hero-deep text-surface">
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src="/products/hero.svg"
-          alt=""
-          fill
-          priority
-          className="animate-hero-drift object-cover object-[70%_center]"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-hero-deep via-hero-deep/88 to-hero-deep/20" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
+      {/* Atmosphere — not the main visual */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_20%_40%,#1a3d32_0%,transparent_55%),radial-gradient(ellipse_60%_50%_at_85%_30%,#0f2e26_0%,transparent_50%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent md:h-32" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[min(90vh,820px)] max-w-6xl flex-col justify-center px-4 pb-28 pt-20 sm:px-6">
-        <p className="animate-fade-up font-display text-[clamp(2.5rem,6vw,4.25rem)] leading-[0.95] tracking-[-0.03em] text-accent-soft">
-          Online Store
-        </p>
-        <h1 className="animate-fade-up-delay mt-5 max-w-[14ch] font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.08] tracking-[-0.02em] text-surface">
-          Elevate your content craft
-        </h1>
-        <p className="animate-fade-up-delay-2 mt-5 max-w-md text-base leading-relaxed text-surface/70 sm:text-lg">
-          Professional-grade tripods, lights, and stands—built for creators who
-          want clean shots without the fuss.
-        </p>
-        <div className="animate-fade-up-delay-2 mt-9 flex flex-wrap items-center gap-3">
-          <Link href="/products" className="btn-primary">
-            Shop collection
-          </Link>
-          <Link href="#featured" className="btn-ghost">
-            View featured
-          </Link>
+      <div className="relative mx-auto grid min-h-[min(78vh,700px)] max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20">
+        {/* Copy */}
+        <div className="max-w-xl">
+          <p className="animate-fade-up font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.95] tracking-[-0.03em] text-accent-soft">
+            Online Store
+          </p>
+          <h1 className="animate-fade-up-delay mt-4 font-display text-[clamp(1.75rem,3.8vw,2.85rem)] leading-[1.1] tracking-[-0.02em] text-surface">
+            Elevate your content craft
+          </h1>
+          <p className="animate-fade-up-delay-2 mt-4 max-w-md text-[15px] leading-relaxed text-surface/70 sm:text-base">
+            Professional-grade tripods, lights, and stands—built for creators
+            who want clean shots without the fuss.
+          </p>
+          <div className="animate-fade-up-delay-2 mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/products" className="btn-primary">
+              Shop collection
+            </Link>
+            <Link href="#featured" className="btn-ghost">
+              View featured
+            </Link>
+          </div>
+          <p className="animate-fade-up-delay-2 mt-8 text-xs tracking-wide text-surface/45 sm:text-sm">
+            Authentic gear · Fast delivery across Nepal · Cash on delivery
+          </p>
         </div>
-        <p className="animate-fade-up-delay-2 mt-10 text-sm tracking-wide text-surface/45">
-          Authentic gear · Fast delivery across Nepal · Cash on delivery
-        </p>
+
+        {/* Dominant product visual — stays fully in frame on Windows desktops */}
+        <div className="animate-fade-up-delay relative mx-auto w-full max-w-[440px] lg:max-w-none">
+          <div className="relative aspect-square overflow-hidden rounded-[1.5rem] bg-hero-mid ring-1 ring-white/10">
+            <Image
+              src="/products/hero-product.svg"
+              alt="Creator tripod and light"
+              fill
+              priority
+              className="object-cover"
+              sizes="(max-width: 1024px) 90vw, 480px"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-hero-deep/35 via-transparent to-transparent" />
+          </div>
+          <div className="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-accent/15 blur-3xl" />
+        </div>
       </div>
     </section>
   );
