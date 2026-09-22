@@ -23,7 +23,7 @@ export function FeaturedSection({ products }: { products: Product[] }) {
             <Link
               key={product.id}
               href={`/products/${product.slug}`}
-              className={`group relative min-h-[280px] overflow-hidden rounded-3xl ${
+              className={`group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-3xl ${
                 i === 0 ? "bg-[#1a2e28]" : "bg-[#1c1a2a]"
               }`}
             >
@@ -34,7 +34,7 @@ export function FeaturedSection({ products }: { products: Product[] }) {
                 className="object-cover opacity-50 transition duration-500 group-hover:scale-105 group-hover:opacity-60"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="relative flex h-full flex-col justify-end p-6 sm:p-8">
+              <div className="relative z-10 flex flex-col justify-end p-6 sm:p-8">
                 {product.badge && (
                   <span className="mb-2 text-xs font-medium uppercase tracking-wide text-accent-soft">
                     {product.badge}
@@ -48,7 +48,10 @@ export function FeaturedSection({ products }: { products: Product[] }) {
                 </p>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-soft">
                   Shop Now
-                  <span aria-hidden className="transition group-hover:translate-x-1">
+                  <span
+                    aria-hidden
+                    className="transition group-hover:translate-x-1"
+                  >
                     →
                   </span>
                 </span>
