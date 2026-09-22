@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f6f4;
-  --foreground: #14201c;
-  --surface: #fafcfb;
-  --mist: #e8efeb;
-  --line: #d0ddd6;
-  --ink: #14201c;
-  --ink-muted: #5a6e66;
-  --accent: #1f6b54;
-  --accent-hover: #175543;
-  --accent-fg: #f4faf7;
-  --accent-soft: #9fd4b8;
+  /* Studio forest — cool stone paper, deep ink, jade accent */
+  --background: #eef2f0;
+  --foreground: #0a1411;
+  --surface: #ffffff;
+  --mist: #e4ebe7;
+  --line: #cfd9d3;
+  --ink: #0a1411;
+  --ink-muted: #5a6a63;
+  --accent: #0b6e5a;
+  --accent-hover: #085445;
+  --accent-fg: #f3faf7;
+  --accent-soft: #7ebfaa;
+  --brass: #a8844f;
+  --brass-soft: #f3ead8;
   --danger: #b42318;
-  --hero-glow: #c8e6d5;
+  --hero-deep: #06100d;
+  --hero-mid: #0d2a22;
 }
 
 @theme inline {
@@ -28,30 +32,107 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
   --color-danger: var(--danger);
-  --color-hero-glow: var(--hero-glow);
+  --color-hero-deep: var(--hero-deep);
+  --color-hero-mid: var(--hero-mid);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 10% -10%, #d9ebe3 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, #e2e8e5 0%, transparent 45%);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-body), system-ui, sans-serif;
+  font-feature-settings: "ss01" on, "kern" on;
 }
 
 .font-display {
   font-family: var(--font-display), Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, white);
+  color: var(--ink);
+}
+
+/* Shared UI primitives */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.75rem 1.5rem;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, white 28%, transparent);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: color-mix(in srgb, white 10%, transparent);
+  border-color: color-mix(in srgb, white 45%, transparent);
+}
+
+.section-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate(-1%, 1%);
   }
 }
 
@@ -61,20 +142,24 @@ body {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
   }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.7s ease-out both;
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-up-delay {
-  animation: fade-up 0.7s ease-out 0.15s both;
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .animate-fade-up-delay-2 {
-  animation: fade-up 0.7s ease-out 0.3s both;
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-hero-drift {
+  animation: hero-drift 18s ease-in-out infinite;
 }
 
 .animate-soft-float {
@@ -85,6 +170,7 @@ body {
   .animate-fade-up,
   .animate-fade-up-delay,
   .animate-fade-up-delay-2,
+  .animate-hero-drift,
   .animate-soft-float {
     animation: none;
   }

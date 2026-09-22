@@ -1,14 +1,30 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" fill="none">
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f1f1a"/>
-      <stop offset="100%" stop-color="#1a3d32"/>
+      <stop offset="0%" stop-color="#06100d"/>
+      <stop offset="55%" stop-color="#0d2a22"/>
+      <stop offset="100%" stop-color="#143d32"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="28%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#c9e8d8" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#3d9b7c" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06100d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9fd4b8"/>
+      <stop offset="100%" stop-color="#2f6b55"/>
     </linearGradient>
   </defs>
-  <rect width="1600" height="1200" fill="url(#bg)"/>
-  <path d="M900 200 L900 700 M900 380 L720 980 M900 380 L1080 980" stroke="#7dba9e" stroke-width="36" stroke-linecap="round"/>
-  <circle cx="900" cy="280" r="70" fill="#e8f2ed"/>
-  <circle cx="520" cy="420" r="180" fill="#ffe08a" opacity="0.85"/>
-  <circle cx="520" cy="420" r="110" fill="#7dd3c0" opacity="0.9"/>
-  <text x="200" y="200" fill="#a8d4c0" font-family="system-ui" font-size="36" letter-spacing="4">CREATOR GEAR</text>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="520" cy="420" r="420" fill="url(#glow)"/>
+  <g opacity="0.92" transform="translate(980 80)">
+    <path d="M220 40 L220 520" stroke="url(#leg)" stroke-width="28" stroke-linecap="round"/>
+    <path d="M220 220 L40 780" stroke="url(#leg)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M220 220 L400 780" stroke="url(#leg)" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="220" cy="120" r="72" fill="#e8f5ef"/>
+    <circle cx="220" cy="120" r="42" fill="#0b6e5a"/>
+    <circle cx="220" cy="120" r="18" fill="#e8f5ef"/>
+  </g>
+  <circle cx="420" cy="560" r="110" fill="#f0e0a8" opacity="0.35"/>
+  <circle cx="420" cy="560" r="62" fill="#7ebfaa" opacity="0.45"/>
 </svg>

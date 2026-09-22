@@ -1,8 +1,8 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
   <rect width="800" height="800" fill="#1a2228"/>
   <rect x="60" y="60" width="680" height="680" rx="24" fill="#243038"/>
   <rect x="180" y="220" width="440" height="280" rx="16" fill="#f5f0d8"/>
   <rect x="200" y="240" width="400" height="240" rx="8" fill="#fff8e0"/>
   <rect x="360" y="520" width="80" height="80" rx="8" fill="#c8d0d6"/>
-  <text x="400" y="720" text-anchor="middle" fill="#b0bec8" font-family="system-ui" font-size="28">Panel Light</text>
+  
 </svg>

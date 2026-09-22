@@ -26,7 +26,7 @@ export function CartDrawer() {
         aria-hidden={!isOpen}
       />
       <aside
-        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-surface shadow-2xl transition-transform duration-300 ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-surface shadow-[0_0_60px_-20px_rgba(10,20,17,0.35)] transition-transform duration-300 ease-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
         aria-hidden={!isOpen}
@@ -127,7 +127,7 @@ export function CartDrawer() {
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="block w-full rounded-full bg-accent py-3 text-center text-sm font-semibold text-accent-fg transition hover:bg-accent-hover"
+              className="btn-primary block w-full text-center"
             >
               Checkout
             </Link>

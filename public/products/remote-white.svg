@@ -1,7 +1,7 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
   <rect width="800" height="800" fill="#f0f2f1"/>
   <rect x="60" y="60" width="680" height="680" rx="24" fill="#fafbfa"/>
   <rect x="320" y="220" width="160" height="320" rx="40" fill="#e8ebe9"/>
   <circle cx="400" cy="320" r="36" fill="#2f5d4e"/>
-  <text x="400" y="720" text-anchor="middle" fill="#555" font-family="system-ui" font-size="28">Remote White</text>
+  
 </svg>

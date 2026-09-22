@@ -1,8 +1,8 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
   <rect width="800" height="800" fill="#f0f2f1"/>
   <rect x="60" y="60" width="680" height="680" rx="24" fill="#fafbfa"/>
   <circle cx="400" cy="300" r="70" fill="#dde2df"/>
   <circle cx="400" cy="480" r="70" fill="#dde2df"/>
   <rect x="370" y="340" width="60" height="100" fill="#cfd6d2"/>
-  <text x="400" y="720" text-anchor="middle" fill="#555" font-family="system-ui" font-size="28">Suction White</text>
+  
 </svg>
