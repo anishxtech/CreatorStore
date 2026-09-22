@@ -82,42 +82,43 @@ export function ProductCard({ product }: { product: Product }) {
               )}
             </div>
 
-            {product.variants.length > 1 && (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {product.variants.map((variant) => {
-                  const active = variant.id === selected.id;
-                  const color = swatchColor(variant.name);
-                  const isLight = /white|silver/i.test(variant.name);
-                  return (
-                    <button
-                      key={variant.id}
-                      type="button"
-                      title={variant.name}
-                      aria-label={variant.name}
-                      aria-pressed={active}
-                      onClick={() => setSelectedId(variant.id)}
-                      className={`h-6 w-6 rounded-full transition ${
-                        active
-                          ? "ring-2 ring-accent ring-offset-2 ring-offset-background"
-                          : "ring-1 ring-line hover:ring-ink-muted"
-                      } ${isLight ? "border border-line" : ""}`}
-                      style={{ backgroundColor: color }}
-                    />
-                  );
-                })}
-                <span className="ml-0.5 text-xs text-ink-muted">
-                  {selected.name}
-                </span>
-              </div>
-            )}
+            {/* Always show color row so cards align in the grid */}
+            <div className="mt-3 flex min-h-6 flex-wrap items-center gap-2">
+              {product.variants.map((variant) => {
+                const active = variant.id === selected.id;
+                const color = swatchColor(variant.name);
+                const isLight = /white|silver/i.test(variant.name);
+                return (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    title={variant.name}
+                    aria-label={variant.name}
+                    aria-pressed={active}
+                    onClick={() => setSelectedId(variant.id)}
+                    className={`h-6 w-6 rounded-full transition ${
+                      active
+                        ? "ring-2 ring-accent ring-offset-2 ring-offset-background"
+                        : "ring-1 ring-line hover:ring-ink-muted"
+                    } ${isLight ? "border border-line" : ""}`}
+                    style={{ backgroundColor: color }}
+                  />
+                );
+              })}
+              <span className="ml-0.5 text-xs text-ink-muted">
+                {selected.name}
+              </span>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => buy(selected)}
-              className="btn-primary mt-4 w-full"
-            >
-              Add to cart
-            </button>
+            <div className="mt-auto pt-4">
+              <button
+                type="button"
+                onClick={() => buy(selected)}
+                className="btn-primary w-full"
+              >
+                Add to cart
+              </button>
+            </div>
           </>
         ) : (
           <div className="mt-3 space-y-2">
