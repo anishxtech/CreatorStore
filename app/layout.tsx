@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import { CartProvider } from "@/components/cart/cart-context";
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -31,8 +31,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-ink">
+      <body
+        className="flex min-h-full flex-col bg-background font-sans text-ink"
+        suppressHydrationWarning
+      >
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
