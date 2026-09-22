@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+  <rect width="800" height="800" fill="#221f30"/>
+  <rect x="60" y="60" width="680" height="680" rx="24" fill="#2c2840"/>
+  <circle cx="400" cy="360" r="140" fill="#ff9ec8"/>
+  <circle cx="400" cy="360" r="90" fill="#ffe08a"/>
+  <text x="400" y="720" text-anchor="middle" fill="#d4cfe8" font-family="system-ui" font-size="28">RGB Modes</text>
+</svg>

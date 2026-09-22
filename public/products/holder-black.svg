@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+  <rect width="800" height="800" fill="#1a1a1a"/>
+  <rect x="60" y="60" width="680" height="680" rx="24" fill="#262626"/>
+  <circle cx="400" cy="380" r="100" fill="#3a3a3a" stroke="#7dba9e" stroke-width="12"/>
+  <rect x="340" y="300" width="120" height="160" rx="16" fill="#111"/>
+  <text x="400" y="720" text-anchor="middle" fill="#aaa" font-family="system-ui" font-size="28">360 Holder</text>
+</svg>

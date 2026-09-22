@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+  <rect width="800" height="800" fill="#1e2422"/>
+  <rect x="60" y="60" width="680" height="680" rx="24" fill="#2a322f"/>
+  <path d="M400 120 L400 500 M400 260 L250 650 M400 260 L550 650" stroke="#9aa8a2" stroke-width="32" stroke-linecap="round"/>
+  <rect x="350" y="110" width="100" height="60" rx="8" fill="#d7ddd9"/>
+  <text x="400" y="720" text-anchor="middle" fill="#b8c4be" font-family="system-ui" font-size="28">Metal Tripod</text>
+</svg>

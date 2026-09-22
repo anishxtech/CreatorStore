@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+  <rect width="800" height="800" fill="#1a1a1a"/>
+  <rect x="60" y="60" width="680" height="680" rx="24" fill="#262626"/>
+  <rect x="320" y="220" width="160" height="320" rx="40" fill="#111"/>
+  <circle cx="400" cy="320" r="36" fill="#7dba9e"/>
+  <text x="400" y="720" text-anchor="middle" fill="#aaa" font-family="system-ui" font-size="28">Remote Black</text>
+</svg>
