@@ -1,5 +1,6 @@
 import { FeaturedSection } from "@/components/home/featured-section";
 import { Hero } from "@/components/home/hero";
+import { HowItWorks } from "@/components/home/how-it-works";
 import { ProductCard } from "@/components/products/product-card";
 import { getFeaturedProducts, products } from "@/lib/products";
 
@@ -18,17 +19,18 @@ export default function HomePage() {
               Ready to ship
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
-              Choose a color, add to cart, and check out—demo orders stay in
-              your browser.
+              Choose a color, add to cart, and order on WhatsApp. Pay cash on
+              delivery.
             </p>
           </div>
         </div>
-        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-12 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
+      <HowItWorks />
     </>
   );
 }

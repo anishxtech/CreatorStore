@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { formatRs } from "@/lib/format";
+import { site } from "@/lib/site";
 import { useCart } from "./cart-context";
 
 export function CartDrawer() {
@@ -16,6 +18,29 @@ export function CartDrawer() {
     itemCount,
   } = useCart();
 
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      root.style.overflow = "";
+      opener?.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") closeCart();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, closeCart]);
+
   return (
     <>
       <div
@@ -26,10 +51,14 @@ export function CartDrawer() {
         aria-hidden={!isOpen}
       />
       <aside
-        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-surface shadow-[0_0_60px_-20px_rgba(10,20,17,0.35)] transition-transform duration-300 ease-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-surface transition-transform duration-300 ease-out ${
+          isOpen
+            ? "translate-x-0 shadow-[0_0_60px_-20px_rgba(10,20,17,0.35)]"
+            : "translate-x-full"
         }`}
-        aria-hidden={!isOpen}
+        inert={!isOpen}
+        role="dialog"
+        aria-modal="true"
         aria-label="Shopping cart"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
@@ -37,9 +66,10 @@ export function CartDrawer() {
             Cart ({itemCount})
           </h2>
           <button
+            ref={closeRef}
             type="button"
             onClick={closeCart}
-            className="rounded-full p-2 text-ink-muted hover:bg-mist hover:text-ink"
+            className="rounded-xl p-2.5 text-ink-muted hover:bg-mist hover:text-ink"
             aria-label="Close cart"
           >
             <CloseIcon />
@@ -72,7 +102,7 @@ export function CartDrawer() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-ink">
+                    <p className="font-medium leading-snug text-ink">
                       {item.productName}
                     </p>
                     <p className="text-sm text-ink-muted">{item.variantName}</p>
@@ -82,7 +112,7 @@ export function CartDrawer() {
                     <div className="mt-2 flex items-center gap-2">
                       <button
                         type="button"
-                        className="h-7 w-7 rounded border border-line text-sm"
+                        className="h-9 w-9 rounded-lg border border-line text-sm"
                         onClick={() =>
                           updateQuantity(item.variantId, item.quantity - 1)
                         }
@@ -95,7 +125,7 @@ export function CartDrawer() {
                       </span>
                       <button
                         type="button"
-                        className="h-7 w-7 rounded border border-line text-sm"
+                        className="h-9 w-9 rounded-lg border border-line text-sm"
                         onClick={() =>
                           updateQuantity(item.variantId, item.quantity + 1)
                         }
@@ -105,8 +135,9 @@ export function CartDrawer() {
                       </button>
                       <button
                         type="button"
-                        className="ml-auto text-xs text-ink-muted hover:text-danger"
+                        className="ml-auto py-2 text-xs text-ink-muted hover:text-danger"
                         onClick={() => removeItem(item.variantId)}
+                        aria-label={`Remove ${item.productName}`}
                       >
                         Remove
                       </button>
@@ -120,14 +151,19 @@ export function CartDrawer() {
 
         {items.length > 0 && (
           <div className="border-t border-line px-5 py-4">
-            <div className="mb-3 flex justify-between text-sm">
+            <div className="flex justify-between">
               <span className="text-ink-muted">Subtotal</span>
-              <span className="font-medium text-ink">{formatRs(subtotal)}</span>
+              <span className="font-semibold text-ink">
+                {formatRs(subtotal)}
+              </span>
             </div>
+            <p className="mb-4 mt-1 text-sm text-ink-muted">
+              Plus {formatRs(site.shipping)} delivery. Pay cash when it arrives.
+            </p>
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="btn-primary block w-full text-center"
+              className="btn-primary w-full"
             >
               Checkout
             </Link>

@@ -18,6 +18,10 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  // Set NEXT_PUBLIC_SITE_URL to the live address so shared links show the image.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  ),
   title: {
     default: "Creator Store",
     template: "%s · Creator Store",
@@ -38,8 +42,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
       >
         <CartProvider>
+          <a
+            href="#content"
+            className="btn-primary sr-only z-50 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          >
+            Skip to content
+          </a>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="content" className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
           <WhatsAppFloat />

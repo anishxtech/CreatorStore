@@ -13,7 +13,7 @@
   --accent-hover: #085445;
   --accent-fg: #f3faf7;
   --accent-soft: #7ebfaa;
-  --brass: #a8844f;
+  --brass: #7a5723;
   --brass-soft: #f3ead8;
   --danger: #b42318;
   --hero-deep: #06100d;
@@ -39,6 +39,21 @@
   --color-hero-mid: var(--hero-mid);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
+}
+
+html {
+  scrollbar-gutter: stable;
+  /* The closed cart waits off screen; never let the page slide toward it. */
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bg-hero-deep :focus-visible {
+  outline-color: var(--accent-soft);
 }
 
 body {
@@ -87,6 +102,23 @@ body {
 
 .btn-primary:active {
   transform: translateY(1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--mist);
 }
 
 .btn-ghost {
