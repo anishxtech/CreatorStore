@@ -28,23 +28,23 @@ export function FeaturedSection({ products }: { products: Product[] }) {
                 }`}
               >
                 <Image
-                  src={product.images[0]}
+                  src={product.featuredImage ?? product.images[0]}
                   alt=""
                   fill
-                  className="object-cover opacity-55 transition duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-70"
+                  className="object-cover opacity-80 transition duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-95"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
                 <div className="relative z-10 flex flex-col justify-end p-6 sm:p-8">
                   {product.badge && (
-                    <span className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-soft">
+                    <span className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
                       {product.badge}
                     </span>
                   )}
                   <h3 className="font-display text-2xl tracking-[-0.02em] text-white sm:text-[1.75rem]">
                     {product.featuredTitle ?? product.name}
                   </h3>
-                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/65">
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/85">
                     {product.featuredBlurb ?? product.tagline}
                   </p>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">

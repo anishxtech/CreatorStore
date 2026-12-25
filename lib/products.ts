@@ -11,12 +11,12 @@ export const products: Product[] = [
     badge: "Latest Upgrade",
     featured: true,
     featuredTitle: "Phone Tripod",
+    featuredImage: "/home/tripod-field.jpg",
     featuredBlurb:
       "Sturdy, lightweight, and adjustable tripod designed for creators. Perfect for mobile photography and live streaming.",
     images: [
-      "/products/tripod-1.svg",
+      "/products/tripod-black.jpg",
       "/products/tripod-2.svg",
-      "/products/tripod-3.svg",
     ],
     highlights: [
       "360° Rotation for any angle",
@@ -31,7 +31,7 @@ export const products: Product[] = [
         name: "Black / Silver",
         price: 3900,
         compareAt: 5500,
-        image: "/products/tripod-1.svg",
+        image: "/products/tripod-black.jpg",
       },
       {
         id: "p1-v2",
@@ -52,11 +52,11 @@ export const products: Product[] = [
     badge: "RGB",
     featured: true,
     featuredTitle: "Selfie Light",
+    featuredImage: "/home/panel-light.jpg",
     featuredBlurb:
       "Create stunning visuals with 120 LEDs, dual-tone lighting, and our new RGB Edition. Perfect for professional creators!",
     images: [
-      "/products/light-1.svg",
-      "/products/light-2.svg",
+      "/products/selfie-light-black.jpg",
     ],
     highlights: [
       "120 high-output LEDs",
@@ -71,7 +71,7 @@ export const products: Product[] = [
         name: "Black / RGB",
         price: 4500,
         compareAt: 6000,
-        image: "/products/light-1.svg",
+        image: "/products/selfie-light-black.jpg",
       },
     ],
   },
@@ -83,7 +83,7 @@ export const products: Product[] = [
     description:
       "A metal-framed tripod built for desk and floor shoots. Stable legs, smooth height adjustment, and a secure phone clamp for longer sessions.",
     badge: "Metal Tripod",
-    images: ["/products/metal-tripod.svg"],
+    images: ["/products/metal-tripod-black.jpg"],
     highlights: [
       "All-metal construction",
       "Non-slip rubber feet",
@@ -97,7 +97,7 @@ export const products: Product[] = [
         name: "Black",
         price: 5500,
         compareAt: 7000,
-        image: "/products/metal-tripod.svg",
+        image: "/products/metal-tripod-black.jpg",
       },
     ],
   },
@@ -138,7 +138,7 @@ export const products: Product[] = [
     tagline: "Studio panel | Soft diffusion | AC + USB",
     description:
       "A larger panel light for interviews, product tables, and indoor streams. Soft diffusion and adjustable brightness without harsh hotspots.",
-    images: ["/products/panel-light.svg"],
+    images: ["/products/panel-light-black.jpg"],
     highlights: [
       "Soft diffusion panel",
       "Brightness dial",
@@ -152,7 +152,7 @@ export const products: Product[] = [
         name: "Black",
         price: 13000,
         compareAt: 15000,
-        image: "/products/panel-light.svg",
+        image: "/products/panel-light-black.jpg",
       },
     ],
   },
@@ -164,7 +164,7 @@ export const products: Product[] = [
     description:
       "A compact magnetic stand for desks and tables. Snap your phone on for calls, content, or watching—stable without bulky clamps.",
     badge: "Limited Time Only",
-    images: ["/products/magstand-black.svg", "/products/magstand-white.svg"],
+    images: ["/products/magstand-black.jpg", "/products/magstand-white.svg"],
     highlights: [
       "Strong magnetic hold",
       "Adjustable viewing angle",
@@ -178,7 +178,7 @@ export const products: Product[] = [
         name: "Black",
         price: 1500,
         compareAt: 3000,
-        image: "/products/magstand-black.svg",
+        image: "/products/magstand-black.jpg",
       },
       {
         id: "p6-v2",
@@ -196,7 +196,7 @@ export const products: Product[] = [
     tagline: "Ball head | Fits most tripods",
     description:
       "Upgrade any standard tripod with a 360° ball-head phone holder. Smooth pans and locks for portrait or landscape.",
-    images: ["/products/holder-black.svg", "/products/holder-white.svg"],
+    images: ["/products/holder-black.jpg", "/products/holder-white.svg"],
     highlights: [
       "Full 360° ball head",
       "Standard 1/4\" screw",
@@ -209,7 +209,7 @@ export const products: Product[] = [
         id: "p7-v1",
         name: "Black",
         price: 500,
-        image: "/products/holder-black.svg",
+        image: "/products/holder-black.jpg",
       },
       {
         id: "p7-v2",
@@ -282,8 +282,16 @@ export function getFeaturedProducts(): Product[] {
 }
 
 export function getRelatedProducts(slug: string, limit = 4): Product[] {
-  return products.filter((p) => p.slug !== slug).slice(0, limit);
+  const category = getProductBySlug(slug)?.category;
+  const others = products.filter((p) => p.slug !== slug);
+  // Same category first, then the rest in catalog order.
+  return [
+    ...others.filter((p) => p.category === category),
+    ...others.filter((p) => p.category !== category),
+  ].slice(0, limit);
 }
+
+export const categories = [...new Set(products.map((p) => p.category))];
 
 export function searchProducts(query: string): Product[] {
   const q = query.trim().toLowerCase();
