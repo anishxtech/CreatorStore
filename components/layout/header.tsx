@@ -7,8 +7,8 @@ import { useCart } from "@/components/cart/cart-context";
 
 const nav = [
   { href: "/products", label: "Shop" },
-  { href: "/track", label: "Track" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function Header() {

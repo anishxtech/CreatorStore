@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { site, whatsappUrl } from "@/lib/site";
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
-  { href: "/track", label: "Track Your Order" },
   { href: "/return-policy", label: "Return Policy" },
   { href: "/privacy-policy", label: "Privacy Policy" },
 ];
@@ -19,13 +19,13 @@ export function Footer() {
           >
             Creator Store
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-surface/55">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-surface/70">
             High-quality creator gear for Nepal—tripods, lights, and stands
             that help you ship cleaner content.
           </p>
           <div className="mt-5 flex gap-4 text-sm text-surface/70">
             <a
-              href="https://wa.me/9779800000000"
+              href={whatsappUrl()}
               className="transition hover:text-accent-soft"
               target="_blank"
               rel="noopener noreferrer"
@@ -33,7 +33,7 @@ export function Footer() {
               WhatsApp
             </a>
             <a
-              href="mailto:creatorstore@gmail.com"
+              href={`mailto:${site.email}`}
               className="transition hover:text-accent-soft"
             >
               Email
@@ -42,7 +42,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface/40">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface/60">
             Quick Links
           </h3>
           <ul className="mt-5 space-y-2.5">
@@ -50,7 +50,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-surface/65 transition hover:text-accent-soft"
+                  className="text-sm text-surface/75 transition hover:text-accent-soft"
                 >
                   {link.label}
                 </Link>
@@ -60,25 +60,25 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface/40">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface/60">
             Contact
           </h3>
-          <ul className="mt-5 space-y-2.5 text-sm text-surface/65">
-            <li>Kathmandu, Nepal</li>
+          <ul className="mt-5 space-y-2.5 text-sm text-surface/75">
+            <li>{site.address}</li>
             <li>
               <a
-                href="mailto:creatorstore@gmail.com"
+                href={`mailto:${site.email}`}
                 className="transition hover:text-accent-soft"
               >
-                creatorstore@gmail.com
+                {site.email}
               </a>
             </li>
             <li>
               <a
-                href="tel:+9779800000000"
+                href={`tel:+${site.whatsapp}`}
                 className="transition hover:text-accent-soft"
               >
-                +977 9800000000
+                {site.phoneDisplay}
               </a>
             </li>
           </ul>
@@ -86,7 +86,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-surface/8">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-center text-xs text-surface/35 sm:px-6 sm:text-left">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-center text-xs text-surface/60 sm:px-6 sm:text-left">
           © {new Date().getFullYear()} Creator Store. All rights reserved.
         </p>
       </div>

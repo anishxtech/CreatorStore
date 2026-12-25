@@ -16,6 +16,8 @@ export type Product = {
   featured?: boolean;
   featuredTitle?: string;
   featuredBlurb?: string;
+  /** Mood photo for the home page only; not a picture of the product itself. */
+  featuredImage?: string;
   images: string[];
   highlights: string[];
   variants: ProductVariant[];
@@ -34,24 +36,17 @@ export type CartItem = {
   quantity: number;
 };
 
-export type OrderStatus =
-  | "placed"
-  | "confirmed"
-  | "shipped"
-  | "delivered";
+export type Customer = {
+  name: string;
+  phone: string;
+  address: string;
+  city: string;
+  notes?: string;
+};
 
-export type PlacedOrder = {
+export type Order = {
   id: string;
-  createdAt: string;
-  status: OrderStatus;
-  customer: {
-    name: string;
-    phone: string;
-    email: string;
-    address: string;
-    city: string;
-    notes?: string;
-  };
+  customer: Customer;
   items: CartItem[];
   subtotal: number;
   shipping: number;

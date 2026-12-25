@@ -4,15 +4,14 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
-import type { CartItem, PlacedOrder } from "@/lib/types";
+import type { CartItem } from "@/lib/types";
 
 const CART_KEY = "creator-store-cart";
-const ORDERS_KEY = "creator-store-orders";
 
 type CartContextValue = {
   items: CartItem[];
@@ -25,47 +24,70 @@ type CartContextValue = {
   clearCart: () => void;
   itemCount: number;
   subtotal: number;
-  placeOrder: (order: Omit<PlacedOrder, "id" | "createdAt" | "status">) => PlacedOrder;
-  getOrder: (id: string) => PlacedOrder | undefined;
-  getOrders: () => PlacedOrder[];
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function readCart(): CartItem[] {
-  if (typeof window === "undefined") return [];
+const EMPTY_CART: CartItem[] = [];
+const listeners = new Set<() => void>();
+let cachedRaw: string | null = null;
+let cachedItems = EMPTY_CART;
+let storageFailed = false;
+
+function parseCart(raw: string | null): CartItem[] {
+  if (!raw) return EMPTY_CART;
   try {
-    const raw = localStorage.getItem(CART_KEY);
-    return raw ? (JSON.parse(raw) as CartItem[]) : [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as CartItem[]) : EMPTY_CART;
   } catch {
-    return [];
+    return EMPTY_CART;
   }
 }
 
-function readOrders(): PlacedOrder[] {
-  if (typeof window === "undefined") return [];
+function getCart(): CartItem[] {
+  if (storageFailed) return cachedItems;
   try {
-    const raw = localStorage.getItem(ORDERS_KEY);
-    return raw ? (JSON.parse(raw) as PlacedOrder[]) : [];
+    const raw = localStorage.getItem(CART_KEY);
+    if (raw !== cachedRaw) {
+      cachedRaw = raw;
+      cachedItems = parseCart(raw);
+    }
   } catch {
-    return [];
+    storageFailed = true;
   }
+  return cachedItems;
+}
+
+function getServerCart(): CartItem[] {
+  return EMPTY_CART;
+}
+
+function setItems(update: (prev: CartItem[]) => CartItem[]) {
+  const next = update(getCart());
+  const raw = JSON.stringify(next);
+  cachedItems = next;
+  cachedRaw = raw;
+  try {
+    localStorage.setItem(CART_KEY, raw);
+  } catch {
+    // Storage is blocked or full: keep the cart in memory for this visit.
+    storageFailed = true;
+  }
+  listeners.forEach((notify) => notify());
+}
+
+function subscribe(notify: () => void) {
+  listeners.add(notify);
+  window.addEventListener("storage", notify);
+  return () => {
+    listeners.delete(notify);
+    window.removeEventListener("storage", notify);
+  };
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const items = useSyncExternalStore(subscribe, getCart, getServerCart);
   const [isOpen, setIsOpen] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setItems(readCart());
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    localStorage.setItem(CART_KEY, JSON.stringify(items));
-  }, [items, hydrated]);
 
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
@@ -102,32 +124,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  const clearCart = useCallback(() => setItems([]), []);
-
-  const placeOrder = useCallback(
-    (order: Omit<PlacedOrder, "id" | "createdAt" | "status">) => {
-      const placed: PlacedOrder = {
-        ...order,
-        id: `CS-${Date.now().toString(36).toUpperCase()}`,
-        createdAt: new Date().toISOString(),
-        status: "placed",
-      };
-      const orders = readOrders();
-      orders.unshift(placed);
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-      setItems([]);
-      return placed;
-    },
-    [],
-  );
-
-  const getOrder = useCallback((id: string) => {
-    return readOrders().find(
-      (o) => o.id.toLowerCase() === id.trim().toLowerCase(),
-    );
-  }, []);
-
-  const getOrders = useCallback(() => readOrders(), []);
+  const clearCart = useCallback(() => setItems(() => []), []);
 
   const itemCount = useMemo(
     () => items.reduce((sum, i) => sum + i.quantity, 0),
@@ -151,9 +148,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       clearCart,
       itemCount,
       subtotal,
-      placeOrder,
-      getOrder,
-      getOrders,
     }),
     [
       items,
@@ -166,9 +160,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       clearCart,
       itemCount,
       subtotal,
-      placeOrder,
-      getOrder,
-      getOrders,
     ],
   );
 

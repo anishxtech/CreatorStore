@@ -1,10 +1,21 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { whatsappUrl } from "@/lib/site";
+
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+  // Checkout has its own WhatsApp button, and this one would cover the form.
+  if (pathname === "/checkout") return null;
+  // On phones, product pages have a buy bar here and their own WhatsApp link.
+  const onProduct = pathname.startsWith("/products/");
+
   return (
     <a
-      href="https://wa.me/9779800000000"
+      href={whatsappUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1faf5a] text-white shadow-[0_12px_32px_-12px_rgba(31,175,90,0.8)] transition hover:-translate-y-0.5 hover:bg-[#18964c]"
+      className={`${onProduct ? "hidden sm:flex" : "flex"} fixed bottom-5 right-5 z-30 h-12 w-12 items-center justify-center rounded-2xl bg-[#1faf5a] text-white shadow-[0_12px_32px_-12px_rgba(31,175,90,0.8)] transition hover:-translate-y-0.5 hover:bg-[#18964c]`}
       aria-label="Chat with us on WhatsApp"
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
