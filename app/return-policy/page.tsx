@@ -22,7 +22,7 @@ export default function ReturnPolicyPage() {
         </p>
         <p>
           Contact us with your order ID and photos of the product to start a
-          return. This page is sample policy text for the demo store.
+          return.
         </p>
       </div>
     </div>

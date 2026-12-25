@@ -20,13 +20,13 @@ export default function AboutPage() {
           clearly priced in NPR, and delivered fast across Kathmandu and beyond.
         </p>
         <p>
-          This site is a frontend demo with mock products and a local cart—ready
-          for you to grow into a full store later.
+          Ordering is simple: fill your cart, send us the order on WhatsApp, and
+          pay cash when it arrives.
         </p>
       </div>
       <Link
         href="/products"
-        className="mt-8 inline-block rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-fg hover:bg-accent-hover"
+        className="btn-primary mt-8"
       >
         Shop products
       </Link>
