@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProductGallery } from "@/components/products/product-gallery";
-import { ProductPurchase } from "@/components/products/product-purchase";
+import { ProductDetail } from "@/components/products/product-detail";
 import { formatRs } from "@/lib/format";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
 
@@ -37,8 +36,8 @@ export default async function ProductPage({
   const related = getRelatedProducts(slug);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-      <nav className="mb-8 text-sm text-ink-muted">
+    <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:py-14">
+      <nav className="mb-6 text-sm sm:mb-8 text-ink-muted">
         <Link href="/" className="transition hover:text-accent">
           Home
         </Link>
@@ -50,28 +49,15 @@ export default async function ProductPage({
         <span className="text-ink">{product.name}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-start">
-        <ProductGallery product={product} />
-        <ProductPurchase product={product} />
-      </div>
+      <ProductDetail key={product.id} product={product}>
 
-      <section className="mt-16 rounded-2xl border border-line/70 bg-surface/80 p-6 sm:p-8">
-        <p className="section-kicker">Details</p>
-        <h2 className="mt-2 font-display text-2xl tracking-[-0.02em] text-ink">
-          Description
+      <section className="mt-14 border-t border-line pt-10">
+        <h2 className="font-display text-2xl tracking-[-0.02em] text-ink">
+          About this product
         </h2>
-        <div className="mt-4 max-w-3xl space-y-4 text-[15px] leading-relaxed text-ink-muted">
-          <p>{product.description}</p>
-          <h3 className="font-display text-lg text-ink">What makes it special</h3>
-          <ul className="space-y-2">
-            {product.highlights.map((h) => (
-              <li key={h} className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p className="mt-4 max-w-[65ch] leading-relaxed text-ink-muted">
+          {product.description}
+        </p>
       </section>
 
       {related.length > 0 && (
@@ -80,14 +66,14 @@ export default async function ProductPage({
           <h2 className="mt-2 font-display text-2xl tracking-[-0.02em] text-ink">
             You may also like
           </h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-6 lg:grid-cols-4">
             {related.map((item) => {
               const v = item.variants[0];
               return (
                 <article key={item.id} className="group">
                   <Link
                     href={`/products/${item.slug}`}
-                    className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-mist ring-1 ring-line/60"
+                    className="relative block aspect-square overflow-hidden rounded-2xl bg-mist ring-1 ring-line/60"
                   >
                     <Image
                       src={item.images[0]}
@@ -119,6 +105,7 @@ export default async function ProductPage({
           </div>
         </section>
       )}
+      </ProductDetail>
     </div>
   );
 }

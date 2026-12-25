@@ -1,22 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
-import { useCart } from "@/components/cart/cart-context";
 import { discountPercent, formatRs } from "@/lib/format";
-import type { Product } from "@/lib/types";
+import { site, whatsappUrl } from "@/lib/site";
+import type { Product, ProductVariant } from "@/lib/types";
 import { pricesMatch, swatchColor } from "@/lib/variants";
 
-export function ProductPurchase({ product }: { product: Product }) {
-  const { addItem } = useCart();
-  const [variantId, setVariantId] = useState(product.variants[0].id);
+export function ProductPurchase({
+  product,
+  variant,
+  onSelect,
+  quantity,
+  onQuantity,
+  onAdd,
+}: {
+  product: Product;
+  variant: ProductVariant;
+  onSelect: (variant: ProductVariant) => void;
+  quantity: number;
+  onQuantity: (quantity: number) => void;
+  onAdd: () => void;
+}) {
   const samePrice = pricesMatch(product.variants);
-
-  const variant = useMemo(
-    () =>
-      product.variants.find((v) => v.id === variantId) ?? product.variants[0],
-    [product.variants, variantId],
-  );
 
   const sale = discountPercent(variant.price, variant.compareAt);
 
@@ -68,8 +73,8 @@ export function ProductPurchase({ product }: { product: Product }) {
                     title={v.name}
                     aria-label={v.name}
                     aria-pressed={active}
-                    onClick={() => setVariantId(v.id)}
-                    className={`h-8 w-8 rounded-full transition ${
+                    onClick={() => onSelect(v)}
+                    className={`h-9 w-9 rounded-full transition ${
                       active
                         ? "ring-2 ring-accent ring-offset-2 ring-offset-background"
                         : "ring-1 ring-line hover:ring-ink-muted"
@@ -86,7 +91,7 @@ export function ProductPurchase({ product }: { product: Product }) {
                 <button
                   key={v.id}
                   type="button"
-                  onClick={() => setVariantId(v.id)}
+                  onClick={() => onSelect(v)}
                   className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition ${
                     v.id === variant.id
                       ? "border-accent bg-mist/80"
@@ -132,30 +137,68 @@ export function ProductPurchase({ product }: { product: Product }) {
         </ul>
       </div>
 
-      <button
-        type="button"
-        onClick={() =>
-          addItem({
-            productId: product.id,
-            productSlug: product.slug,
-            productName: product.name,
-            variantId: variant.id,
-            variantName: variant.name,
-            price: variant.price,
-            compareAt: variant.compareAt,
-            image: variant.image,
-          })
-        }
-        className="btn-primary mt-9 w-full sm:w-auto sm:min-w-[200px]"
-      >
-        Add to cart
-      </button>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div
+          role="group"
+          aria-label="Quantity"
+          className="flex h-11 items-center rounded-xl border border-line bg-surface"
+        >
+          <button
+            type="button"
+            onClick={() => onQuantity(quantity - 1)}
+            disabled={quantity <= 1}
+            className="h-full w-11 text-lg text-ink disabled:text-ink-muted/50"
+            aria-label="Decrease quantity"
+          >
+            −
+          </button>
+          <span aria-live="polite" className="w-8 text-center tabular-nums">
+            {quantity}
+          </span>
+          <button
+            type="button"
+            onClick={() => onQuantity(quantity + 1)}
+            className="h-full w-11 text-lg text-ink"
+            aria-label="Increase quantity"
+          >
+            +
+          </button>
+        </div>
+        {/* Phones use the buy bar at the bottom of the screen instead. */}
+        <div className="hidden flex-1 sm:block sm:max-w-[260px]">
+          <button
+            type="button"
+            onClick={onAdd}
+            className="btn-primary h-11 w-full"
+          >
+            Add to cart
+          </button>
+        </div>
+      </div>
 
-      <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted/80">
-        <li>Fast delivery</li>
-        <li>Cash on delivery</li>
-        <li>Easy returns</li>
-      </ul>
+      <a
+        href={whatsappUrl(
+          `Hi, I have a question about the ${product.name} (${variant.name}).`,
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-block py-1 text-sm font-medium text-accent hover:underline"
+      >
+        Ask about this product on WhatsApp
+      </a>
+
+      <dl className="mt-6 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-surface py-4 text-center">
+        {[
+          ["Delivery", formatRs(site.shipping)],
+          ["Payment", "Cash on delivery"],
+          ["Returns", "Within 7 days"],
+        ].map(([label, value]) => (
+          <div key={label} className="px-2">
+            <dt className="text-xs text-ink-muted">{label}</dt>
+            <dd className="mt-1 text-sm font-semibold text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

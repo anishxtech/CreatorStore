@@ -1,33 +1,40 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { discountPercent } from "@/lib/format";
-import type { Product } from "@/lib/types";
+import { site } from "@/lib/site";
+import type { ProductVariant } from "@/lib/types";
 
-export function ProductGallery({ product }: { product: Product }) {
-  const [index, setIndex] = useState(0);
-  const images = product.images.length
-    ? product.images
-    : [product.variants[0].image];
-  const current = images[index] ?? images[0];
-  const first = product.variants[0];
-  const sale = discountPercent(first.price, first.compareAt);
+export function ProductGallery({
+  productName,
+  images,
+  current,
+  onSelect,
+  variant,
+}: {
+  productName: string;
+  images: string[];
+  current: string;
+  onSelect: (image: string) => void;
+  variant: ProductVariant;
+}) {
+  const index = images.indexOf(current);
+  const sale = discountPercent(variant.price, variant.compareAt);
 
   function prev() {
-    setIndex((i) => (i === 0 ? images.length - 1 : i - 1));
+    onSelect(images[(index - 1 + images.length) % images.length]);
   }
 
   function next() {
-    setIndex((i) => (i === images.length - 1 ? 0 : i + 1));
+    onSelect(images[(index + 1) % images.length]);
   }
 
   return (
     <div>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-mist ring-1 ring-line/60 sm:aspect-square">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-mist ring-1 ring-line/60">
         <Image
           src={current}
-          alt={`${product.name} - Image ${index + 1}`}
+          alt={`${productName} - Image ${index + 1}`}
           fill
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 50vw"
@@ -61,19 +68,19 @@ export function ProductGallery({ product }: { product: Product }) {
       </div>
 
       {images.length > 1 && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+        <div className="mt-2 flex gap-2 overflow-x-auto p-1">
           {images.map((src, i) => (
             <button
-              key={src + i}
+              key={src}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => onSelect(src)}
               className={`relative h-[4.25rem] w-[4.25rem] shrink-0 overflow-hidden rounded-xl ring-2 transition ${
                 i === index ? "ring-accent" : "ring-transparent hover:ring-line"
               }`}
             >
               <Image
                 src={src}
-                alt={`Thumbnail ${i + 1}`}
+                alt={`Show image ${i + 1}`}
                 fill
                 className="object-cover"
                 sizes="68px"
@@ -81,6 +88,13 @@ export function ProductGallery({ product }: { product: Product }) {
             </button>
           ))}
         </div>
+      )}
+
+      {site.exampleImages && (
+        <p className="mt-3 text-xs text-ink-muted">
+          Example image. Your item may look different; ask us on WhatsApp for
+          photos of it.
+        </p>
       )}
     </div>
   );

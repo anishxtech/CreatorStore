@@ -1,4 +1,4 @@
-import type { ProductVariant } from "./types";
+import type { Product, ProductVariant } from "./types";
 
 const COLOR_MAP: Record<string, string> = {
   black: "#1a1a1a",
@@ -16,6 +16,13 @@ export function swatchColor(name: string): string {
     if (lower.includes(key)) return value;
   }
   return "#6b7c74";
+}
+
+/** Every color first, then any extra photos of the product. */
+export function galleryImages(product: Product): string[] {
+  return [
+    ...new Set([...product.variants.map((v) => v.image), ...product.images]),
+  ];
 }
 
 export function pricesMatch(variants: ProductVariant[]): boolean {
